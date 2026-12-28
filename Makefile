@@ -18,8 +18,9 @@ check-frontend-typecheck:
 check-audit:
 	cd frontend && npm audit --audit-level=high
 	@# Audit project requirements only (pinned/fixed vulns handled in requirements.txt).
-	pip-audit -r requirements.txt --cache-dir .pip-audit-cache 2>/dev/null \
-		|| uv run pip-audit -r requirements.txt --cache-dir .pip-audit-cache
+	ignore_args=$$(uv run python .github/scripts/pip-audit-ignores.py) && \
+	{ pip-audit -r requirements.txt --cache-dir .pip-audit-cache $$ignore_args 2>/dev/null \
+	  || uv run pip-audit -r requirements.txt --cache-dir .pip-audit-cache $$ignore_args; }
 
 fix: fix-python fix-zizmor fix-frontend
 fix-python:
