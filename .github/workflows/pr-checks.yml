@@ -177,7 +177,10 @@ jobs:
         run: pip install pip-audit
 
       - name: Audit
-        run: pip-audit -r requirements.txt
+        run: |
+          ignore_args=$(python3 .github/scripts/pip-audit-ignores.py)
+          # The helper prints only --ignore-vuln arguments for unexpired exceptions.
+          pip-audit -r requirements.txt $ignore_args
 
   zizmor:
     runs-on: ubuntu-26.04
