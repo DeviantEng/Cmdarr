@@ -10,7 +10,7 @@ RUN npm run build
 # Stage 2: Python dependencies (Chainguard dev image — not in final runtime)
 # Tag+digest required so Renovate can follow :latest-dev. Digest bump 2026-09-23
 # (Python 3.14.7_git20260918-r0).
-FROM cgr.dev/chainguard/python:latest-dev@sha256:b56b8f9f1bf6b1c8431de5611ce639e936495230bc130d18ce3f41e8a2cc4f9d AS python-builder
+FROM cgr.dev/chainguard/python:latest-dev@sha256:77061fc2c7f67ca96385948e1ff3964462681e1efb76b62746604ca5b88ed709 AS python-builder
 USER root
 WORKDIR /app
 RUN apk add --no-cache gosu
@@ -27,7 +27,7 @@ RUN python -m venv /app/venv \
     && rm -rf /root/.cache/pip
 
 # Stage 3: Assemble runtime tree (dev image — shell/apk for mkdir/chown only)
-FROM cgr.dev/chainguard/python:latest-dev@sha256:b56b8f9f1bf6b1c8431de5611ce639e936495230bc130d18ce3f41e8a2cc4f9d AS runtime-assembler
+FROM cgr.dev/chainguard/python:latest-dev@sha256:77061fc2c7f67ca96385948e1ff3964462681e1efb76b62746604ca5b88ed709 AS runtime-assembler
 USER root
 WORKDIR /app
 
@@ -49,7 +49,7 @@ RUN mkdir -p /app/data/logs && chown -R 1000:1000 /app/data
 # Stage 4: Distroless Wolfi runtime (COPY only — no RUN)
 # Tag+digest required so Renovate can follow :latest. Digest bump 2026-09-23
 # (Python 3.14.7_git20260918-r0).
-FROM cgr.dev/chainguard/python:latest@sha256:5e04c143c732c2d329d4602ecda2a8939ec5f4928109e55e4f468fb45ec3fa5b
+FROM cgr.dev/chainguard/python:latest@sha256:1ccdc81a814b6a13da65351931e0c3c92ebf41d7d300388c2d195c64e05572a7
 
 ARG IMAGE_TAG=latest
 ENV CMDARR_IMAGE_TAG=${IMAGE_TAG}
